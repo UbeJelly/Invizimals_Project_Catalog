@@ -4,24 +4,28 @@ on:
   push:
     branches:
       - main
-      - Feature-Test
-      - UI-Mockup
-
+      - master
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4
       - name: Setup Node.js
-        uses: actions/setup-node@v1
+        uses: actions/setup-node@v4
         with:
-          node-version: 12.x
-      # ISO Language Codes: https://cloud.google.com/translate/docs/languages  
-      - name: Adding README - Portuguese (Brazil)
-        uses: dephraiim/translate-readme@main
+          node-version: 24.x
+      # ISO Language Codes: https://cloud.google.com/translate/docs/languages
+      - name: Adding README translations
+        uses: ikhsan3adi/markdown-translator@v3
         with:
-          LANG: pt-BR
-      - name: Adding README - Spanish (United States)
-        uses: dephraiim/translate-readme@main
-        with:
-          LANG: es-US
+          LANG: |- # multiple languages
+            pt-BR
+            es-US
+            zh-CN
+            zh-TW
+            ja
+          FILES: |-
+            README.md
+            docs/**/*.md
