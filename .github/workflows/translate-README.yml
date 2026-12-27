@@ -21,7 +21,6 @@ jobs:
         uses: ikhsan3adi/markdown-translator@v3
         with:
           LANG: |- # multiple languages
-            pt-BR
             es-US
             zh-CN
             zh-TW
